@@ -1,7 +1,7 @@
 [project]
 name = "duo-chat-am"
 version = "0.1.0"
-description = "Add your description here"
+description = "A private chat room for two people"
 readme = "README.md"
 authors = [
     { name = "Ayush More", email = "ayushmorebb@gmail.com" }
