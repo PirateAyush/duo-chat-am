@@ -15,3 +15,14 @@ My own explanations of how this project works.
 - The remote uses `github-personal`: the SSH alias that uses my personal key, never the office one.
 - Pre-commit hook: format check, lint, tests. Exit code 5 ("no tests yet") is allowed; real failures
   stop the commit.
+
+## Step 2: First server
+
+- `uvicorn duo_chat_am.main:app`: uvicorn imports the module and serves the variable `app`.
+- Request path: browser → TCP to port 8000 → uvicorn (reads HTTP) → ASGI → FastAPI (finds the route)
+  → my function → dict turned into JSON → HTTP response back.
+- `async def`: while one request waits, others run. Important for long-lived chat connections.
+- 404 = no route for that path. 405 = route exists, but not for that method.
+- Only one program can listen on a port ("Address already in use").
+- `127.0.0.1` = this machine only. `0.0.0.0` = any network interface, needed inside Docker.
+- `TestClient` calls the app in memory through ASGI, with no real port, so tests are fast.
