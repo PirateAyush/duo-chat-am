@@ -26,3 +26,16 @@ My own explanations of how this project works.
 - Only one program can listen on a port ("Address already in use").
 - `127.0.0.1` = this machine only. `0.0.0.0` = any network interface, needed inside Docker.
 - `TestClient` calls the app in memory through ASGI, with no real port, so tests are fast.
+
+## Step 3a: Rooms
+
+- `rooms.py` holds the rules only (no FastAPI), so they're easy to test. `main.py` just turns HTTP
+  into calls to it.
+- Codes and tokens use `secrets`, not `random`: they must be unguessable.
+- `member.id` is public (shown to the other person). `member.token` is secret (proves who I am).
+  Never use one value for both.
+- Rooms live in memory: a server restart deletes them all. That matches "messages last for the session".
+- Pydantic checks the body before my code runs: a name over 20 characters gets 422 automatically.
+- 201 = created something new. 404 = doesn't exist. 409 = exists, but my request conflicts with its
+  state (room full).
+- One exception handler turns every `RoomError` into JSON with the right status.
